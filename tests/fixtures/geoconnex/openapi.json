@@ -2392,6 +2392,578 @@
           ]
         }
       },
+      "/collections/ecoregions/level_3": {
+        "get": {
+          "operationId": "describeEcoregions/level_3Collection",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/f"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/Collection"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "tags": [
+            "ecoregions/level_3"
+          ]
+        }
+      },
+      "/collections/ecoregions/level_3/items": {
+        "get": {
+          "operationId": "getEcoregions/level_3Features",
+          "parameters": [
+            {
+              "explode": false,
+              "in": "query",
+              "name": "f",
+              "required": false,
+              "schema": {
+                "default": "json",
+                "enum": [
+                  "json",
+                  "html",
+                  "jsonld",
+                  "csv",
+                  "csv",
+                  "json",
+                  "jsonfg",
+                  "shp",
+                  "gpkg",
+                  "kml",
+                  "parquet"
+                ],
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            },
+            {
+              "$ref": "#/components/parameters/bbox"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "limit",
+              "required": false,
+              "schema": {
+                "default": 500,
+                "maximum": 10000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/crs"
+            },
+            {
+              "$ref": "#/components/parameters/bbox-crs"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "properties",
+              "required": false,
+              "schema": {
+                "items": {
+                  "enum": [
+                    "fid",
+                    "us_l3code",
+                    "us_l3name",
+                    "na_l3code",
+                    "na_l3name",
+                    "na_l2code",
+                    "na_l2name",
+                    "na_l1code",
+                    "na_l1name",
+                    "l3_key",
+                    "l2_key",
+                    "l1_key",
+                    "shape_leng",
+                    "shape_area",
+                    "geoconnex_pid"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/vendorSpecificParameters"
+            },
+            {
+              "$ref": "#/components/parameters/skipGeometry"
+            },
+            {
+              "$ref": "https://raw.githubusercontent.com/opengeospatial/ogcapi-records/master/core/openapi/parameters/sortby.yaml"
+            },
+            {
+              "$ref": "#/components/parameters/offset"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "fid",
+              "required": false,
+              "schema": {
+                "type": "integer"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "us_l3code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "us_l3name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "na_l3code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "na_l3name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "na_l2code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "na_l2name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "na_l1code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "na_l1name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "l3_key",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "l2_key",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "l1_key",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "shape_leng",
+              "required": false,
+              "schema": {
+                "type": "number"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "shape_area",
+              "required": false,
+              "schema": {
+                "type": "number"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "geoconnex_pid",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/Features"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "tags": [
+            "ecoregions/level_3"
+          ]
+        },
+        "options": {
+          "operationId": "optionsEcoregions/level_3Features",
+          "responses": {
+            "200": {}
+          },
+          "tags": [
+            "ecoregions/level_3"
+          ]
+        },
+        "post": {
+          "operationId": "getCQL2Ecoregions/level_3Features",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://schemas.opengis.net/cql2/1.0/cql2.json"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/Features"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "tags": [
+            "ecoregions/level_3"
+          ]
+        }
+      },
+      "/collections/ecoregions/level_3/items/{featureId}": {
+        "get": {
+          "operationId": "getEcoregions/level_3Feature",
+          "parameters": [
+            {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/parameters/featureId"
+            },
+            {
+              "$ref": "#/components/parameters/crs"
+            },
+            {
+              "$ref": "#/components/parameters/f"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/Feature"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "tags": [
+            "ecoregions/level_3"
+          ]
+        },
+        "options": {
+          "operationId": "optionsEcoregions/level_3Feature",
+          "parameters": [
+            {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/parameters/featureId"
+            }
+          ],
+          "responses": {
+            "200": {}
+          },
+          "tags": [
+            "ecoregions/level_3"
+          ]
+        }
+      },
+      "/collections/ecoregions/level_3/queryables": {
+        "get": {
+          "operationId": "getEcoregions/level_3Queryables",
+          "parameters": [
+            {
+              "explode": false,
+              "in": "query",
+              "name": "properties",
+              "required": false,
+              "schema": {
+                "items": {
+                  "enum": [
+                    "fid",
+                    "us_l3code",
+                    "us_l3name",
+                    "na_l3code",
+                    "na_l3name",
+                    "na_l2code",
+                    "na_l2name",
+                    "na_l1code",
+                    "na_l1name",
+                    "l3_key",
+                    "l2_key",
+                    "l1_key",
+                    "shape_leng",
+                    "shape_area",
+                    "geoconnex_pid"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/f"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "profile",
+              "required": false,
+              "schema": {
+                "enum": [
+                  "actual-domain",
+                  "valid-domain"
+                ],
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/Queryables"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "tags": [
+            "ecoregions/level_3"
+          ]
+        }
+      },
+      "/collections/ecoregions/level_3/schema": {
+        "get": {
+          "operationId": "getEcoregions/level_3Schema",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/f"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/Queryables"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "tags": [
+            "ecoregions/level_3"
+          ]
+        }
+      },
+      "/collections/ecoregions/level_3/tiles": {
+        "get": {
+          "operationId": "describeEcoregions/level_3.collection.vector.getTileSetsList",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/f"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/Tiles"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "tags": [
+            "ecoregions/level_3"
+          ]
+        }
+      },
+      "/collections/ecoregions/level_3/tiles/{tileMatrixSetId}/{tileMatrix}/{tileRow}/{tileCol}": {
+        "get": {
+          "operationId": "getEcoregions/level_3.collection.vector.getTile",
+          "parameters": [
+            {
+              "$ref": "https://schemas.opengis.net/ogcapi/tiles/part1/1.0/openapi/ogcapi-tiles-1.yaml#/components/parameters/tileMatrixSetId"
+            },
+            {
+              "$ref": "https://schemas.opengis.net/ogcapi/tiles/part1/1.0/openapi/ogcapi-tiles-1.yaml#/components/parameters/tileMatrix"
+            },
+            {
+              "$ref": "https://schemas.opengis.net/ogcapi/tiles/part1/1.0/openapi/ogcapi-tiles-1.yaml#/components/parameters/tileRow"
+            },
+            {
+              "$ref": "https://schemas.opengis.net/ogcapi/tiles/part1/1.0/openapi/ogcapi-tiles-1.yaml#/components/parameters/tileCol"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "f",
+              "required": false,
+              "schema": {
+                "default": "pbf",
+                "enum": [
+                  "pbf"
+                ],
+                "type": "string"
+              },
+              "style": "form"
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/vnd.mapbox-vector-tile": {
+                  "schema": {
+                    "format": "binary",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "tags": [
+            "ecoregions/level_3"
+          ]
+        }
+      },
       "/collections/gages": {
         "get": {
           "operationId": "describeGagesCollection",
@@ -10775,6 +11347,9 @@
         "name": "places"
       },
       {
+        "name": "ecoregions/level_3"
+      },
+      {
         "name": "coverages"
       },
       {
@@ -10800,6 +11375,6 @@
       }
     ]
   },
-  "recorded": "2026-11-23",
+  "recorded": "2026-11-30",
   "url": "https://reference.geoconnex.us/openapi"
 }

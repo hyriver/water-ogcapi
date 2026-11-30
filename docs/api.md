@@ -41,9 +41,17 @@ and the types they return.
 
 ::: water_ogcapi.Pagination
 
+::: water_ogcapi.Completeness
+
+::: water_ogcapi.StopReason
+
+::: water_ogcapi.Check
+
 ::: water_ogcapi.Link
 
 ::: water_ogcapi.CRS
+
+::: water_ogcapi.CRSSource
 
 ::: water_ogcapi.Checkpoint
 

@@ -60,3 +60,5 @@ docstring_style = "numpy"
 extensions = ["scripts/griffe_twins.py"]
 members_order = "source"
 show_source = false
+show_root_heading = true
+heading_level = 3

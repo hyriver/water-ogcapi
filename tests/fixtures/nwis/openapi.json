@@ -647,6 +647,34 @@
             }
           }
         },
+        "EdrContinuousFeature": {
+          "content": {
+            "application/geo+json": {
+              "schema": {
+                "$ref": "#/components/schemas/EdrContinuousFeature"
+              }
+            },
+            "text/html": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "EdrContinuousFeatures": {
+          "content": {
+            "application/geo+json": {
+              "schema": {
+                "$ref": "#/components/schemas/EdrContinuousFeatureCollection"
+              }
+            },
+            "text/html": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
         "EdrDailyFeature": {
           "content": {
             "application/geo+json": {
@@ -2930,6 +2958,148 @@
             "numberMatched": {
               "minimum": 0,
               "type": "integer"
+            },
+            "numberReturned": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "timeStamp": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "FeatureCollection"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "features"
+          ],
+          "type": "object"
+        },
+        "EdrContinuousFeature": {
+          "properties": {
+            "geometry": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/schemas/geometryGeoJSON"
+            },
+            "id": {
+              "type": "string"
+            },
+            "properties": {
+              "properties": {
+                "begin": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "computation_identifier": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "computation_period_identifier": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "data_gap_interval": {
+                  "format": "duration",
+                  "nullable": true,
+                  "type": "string"
+                },
+                "end": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "hydrologic_unit_code": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "id": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "last_modified": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "monitoring_location_id": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "parameter_code": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "parameter_description": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "parameter_name": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "parent_time_series_id": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "primary": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "state_name": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "statistic_id": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "sublocation_identifier": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "thresholds": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "unit_of_measure": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "web_description": {
+                  "nullable": true,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "Feature"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "properties"
+          ],
+          "type": "object"
+        },
+        "EdrContinuousFeatureCollection": {
+          "properties": {
+            "features": {
+              "items": {
+                "$ref": "#/components/schemas/EdrContinuousFeature"
+              },
+              "type": "array"
+            },
+            "links": {
+              "items": {
+                "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/schemas/link"
+              },
+              "type": "array"
             },
             "numberReturned": {
               "minimum": 0,
@@ -5561,7 +5731,7 @@
     },
     "info": {
       "title": "USGS Water Data APIs",
-      "version": "1.19.0"
+      "version": "1.24.0"
     },
     "openapi": "3.0.2",
     "paths": {
@@ -9212,6 +9382,9 @@
             },
             {
               "$ref": "#/components/parameters/filter"
+            },
+            {
+              "$ref": "#/components/parameters/q"
             }
           ],
           "responses": {
@@ -14133,6 +14306,1434 @@
           ]
         }
       },
+      "/collections/edr/continuous": {
+        "get": {
+          "operationId": "describeEdr/continuousCollection",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/f"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/Collection"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "429": {
+              "$ref": "#/components/responses/TooManyRequests429"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        }
+      },
+      "/collections/edr/continuous/items": {
+        "get": {
+          "operationId": "getEdr/continuousFeatures",
+          "parameters": [
+            {
+              "explode": false,
+              "in": "query",
+              "name": "f",
+              "required": false,
+              "schema": {
+                "default": "json",
+                "enum": [
+                  "json",
+                  "html",
+                  "jsonld",
+                  "csv"
+                ],
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            },
+            {
+              "$ref": "#/components/parameters/bbox"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "limit",
+              "required": false,
+              "schema": {
+                "default": 10,
+                "maximum": 50000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/crs"
+            },
+            {
+              "$ref": "#/components/parameters/bbox-crs"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "properties",
+              "required": false,
+              "schema": {
+                "items": {
+                  "enum": [
+                    "id",
+                    "unit_of_measure",
+                    "parameter_name",
+                    "parameter_code",
+                    "statistic_id",
+                    "hydrologic_unit_code",
+                    "state_name",
+                    "last_modified",
+                    "begin",
+                    "end",
+                    "computation_period_identifier",
+                    "computation_identifier",
+                    "thresholds",
+                    "sublocation_identifier",
+                    "primary",
+                    "monitoring_location_id",
+                    "web_description",
+                    "parameter_description",
+                    "parent_time_series_id",
+                    "data_gap_interval"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/skipGeometry"
+            },
+            {
+              "$ref": "#/components/parameters/wda_sortby"
+            },
+            {
+              "$ref": "#/components/parameters/offset"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "id",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "unit_of_measure",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "parameter_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "parameter_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "statistic_id",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "hydrologic_unit_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "state_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "last_modified",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "begin",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "end",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "computation_period_identifier",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "computation_identifier",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "thresholds",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "sublocation_identifier",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "primary",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "monitoring_location_id",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "web_description",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "parameter_description",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "parent_time_series_id",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "data_gap_interval",
+              "required": false,
+              "schema": {
+                "format": "duration",
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/filter"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/EdrContinuousFeatures"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "429": {
+              "$ref": "#/components/responses/TooManyRequests429"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        },
+        "options": {
+          "operationId": "optionsEdr/continuousFeatures",
+          "responses": {
+            "200": {}
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        },
+        "post": {
+          "operationId": "getCQL2Edr/continuousFeatures",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://schemas.opengis.net/cql2/1.0/cql2.json"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/EdrContinuousFeatures"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "429": {
+              "$ref": "#/components/responses/TooManyRequests429"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        }
+      },
+      "/collections/edr/continuous/items/{featureId}": {
+        "get": {
+          "operationId": "getEdr/continuousFeature",
+          "parameters": [
+            {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/parameters/featureId"
+            },
+            {
+              "$ref": "#/components/parameters/crs"
+            },
+            {
+              "$ref": "#/components/parameters/f"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/EdrContinuousFeature"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "429": {
+              "$ref": "#/components/responses/TooManyRequests429"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        },
+        "options": {
+          "operationId": "optionsEdr/continuousFeature",
+          "parameters": [
+            {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/parameters/featureId"
+            }
+          ],
+          "responses": {
+            "200": {}
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        }
+      },
+      "/collections/edr/continuous/locations": {
+        "get": {
+          "operationId": "getEdr/continuousLocations",
+          "parameters": [
+            {
+              "explode": false,
+              "in": "query",
+              "name": "f",
+              "required": false,
+              "schema": {
+                "default": "json",
+                "enum": [
+                  "json",
+                  "html",
+                  "jsonld"
+                ],
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            },
+            {
+              "$ref": "#/components/parameters/bbox"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "limit",
+              "required": false,
+              "schema": {
+                "default": 10,
+                "maximum": 50000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/crs"
+            },
+            {
+              "$ref": "#/components/parameters/bbox-crs"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "properties",
+              "required": false,
+              "schema": {
+                "items": {
+                  "enum": [
+                    "id",
+                    "agency_code",
+                    "agency_name",
+                    "monitoring_location_number",
+                    "monitoring_location_name",
+                    "district_code",
+                    "country_code",
+                    "country_name",
+                    "state_code",
+                    "state_name",
+                    "county_code",
+                    "county_name",
+                    "minor_civil_division_code",
+                    "site_type_code",
+                    "site_type",
+                    "hydrologic_unit_code",
+                    "basin_code",
+                    "altitude",
+                    "altitude_accuracy",
+                    "altitude_method_code",
+                    "altitude_method_name",
+                    "vertical_datum",
+                    "vertical_datum_name",
+                    "horizontal_positional_accuracy_code",
+                    "horizontal_positional_accuracy",
+                    "horizontal_position_method_code",
+                    "horizontal_position_method_name",
+                    "original_horizontal_datum",
+                    "original_horizontal_datum_name",
+                    "drainage_area",
+                    "contributing_drainage_area",
+                    "time_zone_abbreviation",
+                    "uses_daylight_savings",
+                    "construction_date",
+                    "aquifer_code",
+                    "national_aquifer_code",
+                    "aquifer_type_code",
+                    "well_constructed_depth",
+                    "hole_constructed_depth",
+                    "depth_source_code",
+                    "revision_note",
+                    "revision_created",
+                    "revision_modified"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/skipGeometry"
+            },
+            {
+              "$ref": "#/components/parameters/wda_sortby"
+            },
+            {
+              "$ref": "#/components/parameters/offset"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "id",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "agency_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "agency_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "monitoring_location_number",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "monitoring_location_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "district_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "country_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "country_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "state_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "state_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "county_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "county_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "minor_civil_division_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "site_type_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "site_type",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "hydrologic_unit_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "basin_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "altitude",
+              "required": false,
+              "schema": {
+                "type": "number"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "altitude_accuracy",
+              "required": false,
+              "schema": {
+                "type": "number"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "altitude_method_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "altitude_method_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "vertical_datum",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "vertical_datum_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "horizontal_positional_accuracy_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "horizontal_positional_accuracy",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "horizontal_position_method_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "horizontal_position_method_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "original_horizontal_datum",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "original_horizontal_datum_name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "drainage_area",
+              "required": false,
+              "schema": {
+                "type": "number"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "contributing_drainage_area",
+              "required": false,
+              "schema": {
+                "type": "number"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "time_zone_abbreviation",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "uses_daylight_savings",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "construction_date",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "aquifer_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "national_aquifer_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "aquifer_type_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "well_constructed_depth",
+              "required": false,
+              "schema": {
+                "type": "number"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "hole_constructed_depth",
+              "required": false,
+              "schema": {
+                "type": "number"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "depth_source_code",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "revision_note",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "revision_created",
+              "required": false,
+              "schema": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "revision_modified",
+              "required": false,
+              "schema": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/filter"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/EdrContinuousFeatures"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "429": {
+              "$ref": "#/components/responses/TooManyRequests429"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        },
+        "options": {
+          "operationId": "optionsEdr/continuousLocations",
+          "responses": {
+            "200": {}
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        },
+        "post": {
+          "operationId": "getCQL2Edr/continuousLocations",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://schemas.opengis.net/cql2/1.0/cql2.json"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/EdrContinuousFeatures"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "429": {
+              "$ref": "#/components/responses/TooManyRequests429"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        }
+      },
+      "/collections/edr/continuous/locations/{locId}": {
+        "get": {
+          "operationId": "getLocationEdr/continuous",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "locId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "datetime",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "parameter-name",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "crs",
+              "required": false,
+              "schema": {
+                "default": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+                "enum": [
+                  "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+                ],
+                "format": "uri",
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "f",
+              "required": false,
+              "schema": {
+                "default": "json",
+                "enum": [
+                  "json",
+                  "html",
+                  "jsonld",
+                  "csv",
+                  "svg"
+                ],
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "statistic_id",
+              "required": false,
+              "schema": {
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/time"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "limit",
+              "required": false,
+              "schema": {
+                "default": 10,
+                "maximum": 50000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "style": "form"
+            },
+            {
+              "in": "query",
+              "name": "time_series_id",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/vnd.cov+json": {
+                  "schema": {
+                    "$ref": "https://schemas.opengis.net/ogcapi/edr/1.0/openapi/schemas/coverageJSON.yaml"
+                  }
+                }
+              },
+              "headers": {
+                "Link": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {},
+            "429": {
+              "$ref": "#/components/responses/TooManyRequests429"
+            }
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        }
+      },
+      "/collections/edr/continuous/queryables": {
+        "get": {
+          "operationId": "getEdr/continuousQueryables",
+          "parameters": [
+            {
+              "explode": false,
+              "in": "query",
+              "name": "properties",
+              "required": false,
+              "schema": {
+                "items": {
+                  "enum": [
+                    "id",
+                    "unit_of_measure",
+                    "parameter_name",
+                    "parameter_code",
+                    "statistic_id",
+                    "hydrologic_unit_code",
+                    "state_name",
+                    "last_modified",
+                    "begin",
+                    "end",
+                    "computation_period_identifier",
+                    "computation_identifier",
+                    "thresholds",
+                    "sublocation_identifier",
+                    "primary",
+                    "monitoring_location_id",
+                    "web_description",
+                    "parameter_description",
+                    "parent_time_series_id",
+                    "data_gap_interval"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/f"
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "profile",
+              "required": false,
+              "schema": {
+                "enum": [
+                  "actual-domain",
+                  "valid-domain"
+                ],
+                "type": "string"
+              },
+              "style": "form"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/Queryables"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "429": {
+              "$ref": "#/components/responses/TooManyRequests429"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        }
+      },
+      "/collections/edr/continuous/schema": {
+        "get": {
+          "operationId": "getEdr/continuousSchema",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/f"
+            },
+            {
+              "$ref": "#/components/parameters/lang"
+            }
+          ],
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/Queryables"
+            },
+            "400": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/InvalidParameter"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/NotFound"
+            },
+            "429": {
+              "$ref": "#/components/responses/TooManyRequests429"
+            },
+            "500": {
+              "$ref": "https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/ogcapi-features-1.yaml#/components/responses/ServerError"
+            }
+          },
+          "security": [
+            {},
+            {
+              "ApiKeyQuery": []
+            },
+            {
+              "ApiKeyHeader": []
+            }
+          ],
+          "tags": [
+            "edr/continuous"
+          ]
+        }
+      },
       "/collections/edr/daily": {
         "get": {
           "operationId": "describeEdr/dailyCollection",
@@ -15389,6 +16990,13 @@
                 "application/vnd.cov+json": {
                   "schema": {
                     "$ref": "https://schemas.opengis.net/ogcapi/edr/1.0/openapi/schemas/coverageJSON.yaml"
+                  }
+                }
+              },
+              "headers": {
+                "Link": {
+                  "schema": {
+                    "type": "string"
                   }
                 }
               }
@@ -29518,6 +31126,9 @@
         "name": "edr/daily"
       },
       {
+        "name": "edr/continuous"
+      },
+      {
         "name": "latest-field-measurements"
       },
       {
@@ -29621,6 +31232,6 @@
       }
     ]
   },
-  "recorded": "2026-11-23",
+  "recorded": "2026-11-30",
   "url": "https://api.waterdata.usgs.gov/ogcapi/v1/openapi"
 }

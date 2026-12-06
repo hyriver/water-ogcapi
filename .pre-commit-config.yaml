@@ -62,7 +62,7 @@ repos:
     - tomli
 
 - repo: https://github.com/tox-dev/pyproject-fmt
-  rev: v2.31.2
+  rev: v2.31.4
   hooks:
   - id: pyproject-fmt
     name: Apply a consistent format to pyproject.toml
@@ -89,9 +89,9 @@ repos:
     - mdformat-ruff
     - ruff
     - mdformat-config
-    - mdformat-frontmatter
     - mdformat-toc
-    args: [--wrap, '88']
+    # mdformat-mkdocs brings mdformat-front-matters; unwrapped keeps SKILL.md descriptions on one line.
+    args: [--wrap, '88', --wrap-front-matter, '0']
 
 - repo: local
   hooks:

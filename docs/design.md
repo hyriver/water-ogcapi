@@ -12,6 +12,9 @@ decision.
 - A new decision gets a `D-` entry with its date. A mistake worth not repeating gets an
     `L-` entry that names the test or CI job catching it, since a comment or a manual
     step fires on nothing.
+- Record a decision only when it is hard to reverse: a public name, a wire format, a
+    dependency, or a rule other code relies on. A choice that one commit can undo
+    without breaking a caller gets no entry.
 - To reverse a decision, set the old entry's status to `superseded by D-NN` and keep its
     text. The record of what was tried is the point of this page.
 - An answered question (`Q-`) becomes a `D-` entry, and the question's status becomes

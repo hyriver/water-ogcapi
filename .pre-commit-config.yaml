@@ -89,9 +89,9 @@ repos:
     - mdformat-ruff
     - ruff
     - mdformat-config
-    - mdformat-frontmatter
     - mdformat-toc
-    args: [--wrap, '88']
+    # mdformat-mkdocs brings mdformat-front-matters; unwrapped keeps SKILL.md descriptions on one line.
+    args: [--wrap, '88', --wrap-front-matter, '0']
 
 - repo: local
   hooks:

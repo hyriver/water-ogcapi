@@ -318,7 +318,8 @@ Layering rule for anything new:
 
 ### D-16: Documentation site on Zensical
 
-- **Status:** accepted; amended by D-85, which keeps the site unversioned for 0.1.0.
+- **Status:** accepted; amended by D-85 and D-99, which keep the site unversioned until
+    Zensical ships native versioning.
 - **Date:** 2026-09-30.
 - **Decision:** The site builds with Zensical from `zensical.toml` in the pixi `docs`
     environment. `pixi r docs` runs a strict build, and `.github/workflows/docs.yml`
@@ -2353,7 +2354,7 @@ Layering rule for anything new:
 
 ### D-85: The docs site stays unversioned for 0.1.0
 
-- **Status:** accepted. Amends D-16.
+- **Status:** superseded by D-99.
 - **Date:** 2026-10-30.
 - **Decision:** 0.1.0 ships with the one site D-16 describes, built from `main`.
     Versioned docs come before 0.2.0, the first release that can differ from what the
@@ -2702,6 +2703,25 @@ Layering rule for anything new:
     without a `next` link; the server reports a count for `resulttype=hits`. It sends no
     `X-RateLimit-*` headers. The drift check snapshots no OpenAPI document for it, and
     no probe sent a `limit` above 500.
+
+### D-99: The docs site follows `main` until Zensical ships native versioning
+
+- **Status:** accepted. Supersedes D-85.
+- **Date:** 2026-12-10.
+- **Decision:** The site D-16 describes stays one version, built from `main`, until
+    Zensical ships native versioning. Chosen by the maintainer, closing #175.
+- **Why:** On 2026-12-10 Zensical 0.1.6 (2026-12-08) still had no versioning of its own,
+    and its documented route was still the mike fork, installed from GitHub and
+    maintained only until native versioning lands. D-85's three routes and their costs
+    are unchanged. 0.1.0 was the newest release for ten days before 0.2.0 replaced it on
+    2026-11-14.
+- **Rejected:** The mike fork from a pinned commit, deployed to a `gh-pages` branch,
+    which bends D-27 and moves the site off the Pages artifact. Moving D-85's deadline
+    to 0.3.0, which again ties the work to a release Zensical's roadmap does not track.
+- **Limits:** A reader on an older release sees `main`: a 0.1.x reader finds
+    `WaterData`, which 0.2.0 renamed from `NWIS` (D-94). The What's New page lists each
+    release's changes (D-97). Revisit when Zensical ships versioning, or when a release
+    breaks the API for a line many users still run.
 
 ## Lessons
 

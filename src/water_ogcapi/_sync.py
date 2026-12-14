@@ -81,6 +81,34 @@ def _loop() -> tuple[asyncio.AbstractEventLoop, threading.Thread]:
         return _start_loop()
 
 
+def _guard[T](
+    coro: Coroutine[Any, Any, T], loop: asyncio.AbstractEventLoop
+) -> tuple[Coroutine[Any, Any, T], Callable[[], None]]:
+    """Wrap ``coro`` so ``_run`` can cancel it before it stores the future.
+
+    An interrupt can land after the submit and before the store. The wrapper records its
+    task, and it cancels itself when the caller gave up before it started.
+    """
+    started: list[asyncio.Task[Any] | None] = []
+    abandoned = threading.Event()
+
+    async def guarded() -> T:
+        started.append(asyncio.current_task())
+        if abandoned.is_set():
+            coro.close()
+            raise asyncio.CancelledError
+        return await coro
+
+    def give_up() -> None:
+        abandoned.set()
+        if not started:
+            coro.close()
+        elif (task := started[0]) is not None:
+            loop.call_soon_threadsafe(task.cancel)
+
+    return guarded(), give_up
+
+
 def _run[T](coro: Coroutine[Any, Any, T]) -> T:
     """Run ``coro`` on the background loop and return its result.
 
@@ -105,14 +133,17 @@ def _run[T](coro: Coroutine[Any, Any, T]) -> T:
         coro.close()
         raise RuntimeError(_STOPPED)
     future = None
+    guarded, give_up = _guard(coro, loop)
     try:
-        future = asyncio.run_coroutine_threadsafe(coro, loop)
+        future = asyncio.run_coroutine_threadsafe(guarded, loop)
         while not future.done():
             concurrent.futures.wait((future,), timeout=_POLL)
             if not future.done() and not thread.is_alive():
                 raise RuntimeError(_STOPPED)
     except BaseException:
-        if future is not None:
+        if future is None:
+            give_up()
+        else:
             future.cancel()
         raise
     return future.result()

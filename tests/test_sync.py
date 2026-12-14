@@ -544,6 +544,41 @@ def test_an_interrupt_cancels_every_gathered_request() -> None:
     client.close()
 
 
+@pytest.mark.parametrize("loop_starts_it", [True, False], ids=["started", "not started"])
+def test_an_interrupt_before_the_future_is_stored_cancels_the_call(
+    monkeypatch: pytest.MonkeyPatch, loop_starts_it: bool
+) -> None:
+    """The interrupt lands after the submit, before ``_run`` stores the future."""
+    ran = threading.Event()
+    cancelled = threading.Event()
+    gate = threading.Event()
+    submit = asyncio.run_coroutine_threadsafe
+
+    async def call() -> None:
+        ran.set()
+        try:
+            await asyncio.sleep(10)
+        except asyncio.CancelledError:
+            cancelled.set()
+            raise
+
+    def submit_then_interrupt(coro: Any, loop: asyncio.AbstractEventLoop) -> Any:
+        monkeypatch.setattr(asyncio, "run_coroutine_threadsafe", submit)
+        if not loop_starts_it:
+            loop.call_soon_threadsafe(gate.wait, 5)
+        submit(coro, loop)
+        if loop_starts_it:
+            assert ran.wait(5)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(asyncio, "run_coroutine_threadsafe", submit_then_interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        _sync._run(call())
+    gate.set()
+    assert settled_tasks() == 0
+    assert ran.is_set() is cancelled.is_set() is loop_starts_it
+
+
 def test_the_root_names_the_async_engine_and_the_blocking_client() -> None:
     """D-70 keeps Transport the async engine; the blocking HTTP class is Client."""
     assert inspect.iscoroutinefunction(water_ogcapi.Transport.request)

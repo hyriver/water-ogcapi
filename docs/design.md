@@ -2897,6 +2897,19 @@ Layering rule for anything new:
     `test_stac_refuses_an_offset_on_a_site_list_it_splits`, and
     `test_stac_keeps_an_offset_on_a_site_list_it_sends_whole`.
 
+### L-16: An interrupt landed between the submit and the store of its future
+
+- **What happened:** D-46's `_run()` stored the future that `run_coroutine_threadsafe()`
+    returned, and on an exception cancelled it only if it was stored. An interrupt that
+    landed after the submit and before the store left the call's task running on the
+    background loop. `test_an_interrupt_cancels_every_gathered_request` failed once on
+    Windows with Python 3.12 in CI (2026-12-14) with three tasks left on the loop a
+    second later, the count this race leaves: the call and its two gathered requests.
+- **Rule:** The submitted coroutine records its task and checks whether the caller gave
+    up before it started, so `_run()` can cancel it with no future stored.
+- **Check:** `test_an_interrupt_before_the_future_is_stored_cancels_the_call`, for a
+    task the loop has started and one it has not.
+
 ## Open questions
 
 ### Q-01: How frame conversion ships
